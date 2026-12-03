@@ -53,7 +53,8 @@
                                             <t t-else="">Vide Fabricante</t>
                                         </td>
                                         <td>
-                                            <t t-if="mat.status == 'retem'">Retém</t>
+                                            <t t-if="mat.status == 'esterilidade'">Esterilidade</t>
+                                            <t t-elif="mat.status == 'retem'">Retém</t>
                                             <t t-elif="mat.status == 'residuo'">Resíduo</t>
                                             <t t-else="">-</t>
                                         </td>

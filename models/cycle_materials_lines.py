@@ -74,13 +74,15 @@ class CycleMaterialsLines(models.Model):
         help='Marcar quando a validade é determinada pelo fabricante (não há data fixa)'
     )
 
-    # Status do material (opcional)
+    # Status do material (padrão: esterilidade)
     status = fields.Selection([
+        ('esterilidade', 'Esterilidade'),
         ('retem', 'Retém'),
         ('residuo', 'Resíduo'),
     ],
         string='Status',
-        help='Status do material (opcional): retém ou resíduo'
+        default='esterilidade',
+        help='Status do material: esterilidade (padrão), retém ou resíduo'
     )
     
     # Campos relacionados para facilitar visualização
