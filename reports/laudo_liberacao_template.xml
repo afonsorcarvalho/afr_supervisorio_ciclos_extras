@@ -6,12 +6,12 @@
         <field name="default" eval="False"/>
         <field name="format">A4</field>
         <field name="orientation">Portrait</field>
-        <field name="margin_top">18</field>
+        <field name="margin_top">26</field>
         <field name="margin_bottom">10</field>
         <field name="margin_left">10</field>
         <field name="margin_right">10</field>
         <field name="header_line" eval="False"/>
-        <field name="header_spacing">15</field>
+        <field name="header_spacing">23</field>
         <field name="dpi">100</field>
     </record>
 
@@ -384,8 +384,13 @@
                                                     <td><span t-field="foto.data_criacao"/></td>
                                                 </tr>
                                                 <tr class="text-center"><td colspan="2" style="padding:0;">
+                                                    <!-- max-width + max-height: escala pelo limite atingido primeiro. Altura derivada do
+                                                         paperformat do laudo: (página - margens - 10mm) convertida pelo zoom 96/dpi do Odoo. -->
+                                                    <t t-set="foto_pf" t-value="o.env.ref('afr_supervisorio_ciclos_extras.paperformat_laudo_liberacao')"/>
+                                                    <t t-set="foto_page_h" t-value="(foto_pf.format == 'custom' and foto_pf.page_height) or {'A4': 297, 'Letter': 279.4, 'Legal': 355.6, 'A5': 210}.get(foto_pf.format, 297)"/>
+                                                    <t t-set="foto_max_h" t-value="int((foto_page_h - (foto_pf.margin_top or 0) - (foto_pf.margin_bottom or 0) - 10) * (foto_pf.dpi or 96) / 96.0)"/>
                                                     <img t-if="foto.imagem" t-attf-src="data:image/png;base64,{{foto.imagem}}"
-                                                         style="max-width:100%; max-height:195mm; width:auto; height:auto; display:block; margin:0 auto; border: 1px solid #ddd; background: white;"
+                                                         t-attf-style="max-width:100%; max-height:{{foto_max_h}}mm; width:auto; height:auto; display:block; margin:0 auto; border: 1px solid #ddd; background: white;"
                                                          t-att-alt="foto.titulo"/>
                                                 </td></tr>
                                                 <tr class="text-center"><td colspan="2"> <small>
