@@ -67,16 +67,23 @@
                 <field name="material_id"/>
                 <field name="lote"/>
                 <field name="fabricante_id"/>
+                <field name="status"/>
                 <filter string="Ativos" name="active" domain="[('active', '=', True)]"/>
                 <filter string="Arquivados" name="inactive" domain="[('active', '=', False)]"/>
                 <filter string="Vencidos" name="vencidos" 
                         domain="[('validade', '&lt;', context_today().strftime('%Y-%m-%d'))]"/>
                 <filter string="Válidos" name="validos" 
                         domain="[('validade', '&gt;=', context_today().strftime('%Y-%m-%d'))]"/>
+                <separator/>
+                <filter string="Esterilidade" name="status_esterilidade" domain="[('status', '=', 'esterilidade')]"/>
+                <filter string="Retém" name="status_retem" domain="[('status', '=', 'retem')]"/>
+                <filter string="Resíduo" name="status_residuo" domain="[('status', '=', 'residuo')]"/>
+                <filter string="Sem Status" name="status_vazio" domain="[('status', '=', False)]"/>
                 <group expand="0" string="Agrupar Por">
                     <filter string="Ciclo" name="ciclo" context="{'group_by': 'ciclo_id'}"/>
                     <filter string="Material" name="material" context="{'group_by': 'material_id'}"/>
                     <filter string="Unidade" name="unidade" context="{'group_by': 'unidade'}"/>
+                    <filter string="Status" name="group_status" context="{'group_by': 'status'}"/>
                     <filter string="Fabricante" name="fabricante" context="{'group_by': 'fabricante_id'}"/>
                     <filter string="Data de Validade" name="validade" context="{'group_by': 'validade'}"/>
                 </group>
